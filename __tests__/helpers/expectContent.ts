@@ -41,9 +41,10 @@ export function expectIntro(
   container: HTMLElement,
   intro: { title: string; author: string; readingTime: string },
 ) {
-  expect(
-    within(container).getByRole("heading", { level: 1 }),
-  ).toHaveTextContent(intro.title);
+  const heading = within(container).getByRole("heading", { level: 1 });
+
+  expect(heading).toHaveTextContent(intro.title);
+  expect(heading).toHaveAttribute("id", "frontmattertitle"); // # {frontmatter.title}
   expect(
     within(container).getByText(/^Read in/, { selector: "em" }),
   ).toHaveTextContent(

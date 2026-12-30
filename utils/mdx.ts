@@ -14,7 +14,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeCodeMeta from "rehype-code-meta";
 import rehypeHighlight from "rehype-highlight";
 import rehypeHighlightLines from "rehype-highlight-code-lines";
-import rehypeSlug from "rehype-slug";
+import rehypeFlexibleSlug from "rehype-flexible-slug";
 import rehypePreLanguage from "rehype-pre-language";
 import rehypeImageToolkit from "rehype-image-toolkit";
 import recmaMdxEscapeMissingComponents from "recma-mdx-escape-missing-components";
@@ -52,7 +52,7 @@ const rehypePlugins: PluggableList = [
   [rehypeRaw, { passThrough: nodeTypes }], // to allow HTML elements in "md" format, "passThrough" is for "mdx" works as well
   rehypeHighlight,
   [rehypeHighlightLines, { showLineNumbers: true }],
-  rehypeSlug,
+  [rehypeFlexibleSlug, { keepExpressionsAsText: true }], // for the headings like "# {frontmatter.title}"
   rehypePreLanguage,
   rehypeImageToolkit,
 ];
