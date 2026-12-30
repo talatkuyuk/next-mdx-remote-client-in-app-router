@@ -79,6 +79,7 @@ test("/articles/article-about-nextjs-mdx", async () => {
   expectNoError(container);
   expectIntro(container, {
     title: "An Introduction to Next.js",
+    id: "an-introduction-to-nextjs",
     author: "chatGPT",
     readingTime: "6 min read",
   });
@@ -138,6 +139,7 @@ test("/articles/article-next-mdx-remote-client-mdx", async () => {
   expectNoError(container);
   expectIntro(container, {
     title: "How to use next-mdx-remote-client for dynamic MDX contents",
+    id: "how-to-use-next-mdx-remote-client-for-dynamic-mdx-contents",
     author: "chatGPT",
     readingTime: "5 min read",
   });

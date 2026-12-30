@@ -39,12 +39,12 @@ export function expectRedError(container: HTMLElement, message: string) {
 /** The title, the author and the reading time come from the frontmatter and the scope. */
 export function expectIntro(
   container: HTMLElement,
-  intro: { title: string; author: string; readingTime: string },
+  intro: { title: string; id: string; author: string; readingTime: string },
 ) {
   const heading = within(container).getByRole("heading", { level: 1 });
 
   expect(heading).toHaveTextContent(intro.title);
-  expect(heading).toHaveAttribute("id", "frontmattertitle"); // # {frontmatter.title}
+  expect(heading).toHaveAttribute("id", intro.id); // from the value of {frontmatter.title}
   expect(
     within(container).getByText(/^Read in/, { selector: "em" }),
   ).toHaveTextContent(
@@ -52,7 +52,7 @@ export function expectIntro(
   );
 }
 
-/** remark-flexible-toc: the list is displayed, and each link refers to a heading in the page. */
+/** rehype-flexible-toc: the list is displayed, and each link refers to a heading in the page. */
 export function expectToc(container: HTMLElement, entries: TocEntry[]) {
   const toc = within(container)
     .getByText("TABLE OF CONTENTS")

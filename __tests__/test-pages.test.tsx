@@ -86,6 +86,7 @@ describe.each(both(Basic, BasicEvaluate))("test-basic, %s", (_, Page) => {
     expectDocument(container);
     expectIntro(container, {
       title: "Test MDX with Disabling Imports/Exports",
+      id: "test-mdx-with-disabling-importsexports",
       author: "foofoo",
       readingTime: "4 min read",
     });
@@ -116,6 +117,7 @@ describe.each(both(Provider, ProviderEvaluate))(
       expectDocument(container);
       expectIntro(container, {
         title: "Test MDX with Context Consumer",
+        id: "test-mdx-with-context-consumer",
         author: "barbar",
         readingTime: "5 min read",
       });
@@ -178,6 +180,7 @@ describe.each([
     expectDocument(container);
     expectIntro(container, {
       title: "Test MDX with Table Of Contents",
+      id: "test-mdx-with-table-of-contents",
       author: "toctoc",
       readingTime: "5 min read",
     });

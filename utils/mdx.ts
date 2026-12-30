@@ -1,4 +1,8 @@
 import { type PluggableList } from "unified";
+import {
+  withExpressionValues,
+  type GetContext,
+} from "unified-mdx-expression-values";
 import { nodeTypes } from "@mdx-js/mdx";
 import remarkGfm from "remark-gfm";
 import remarkEmoji from "remark-emoji";
@@ -23,7 +27,11 @@ import recmaMdxImportReact from "recma-mdx-import-react";
 
 import { toTitleCase } from ".";
 import { html } from "./rehype-handlers";
-import { withFrontmatterValues } from "./with-frontmatter-values";
+
+// the values of the expressions in the headings, like "# {frontmatter.title}"
+// it is called with the vfile as well, in which the frontmatter is "data.matter"
+const getSourceContext: GetContext = ({ data }) =>
+  data && "matter" in data ? { frontmatter: data.matter } : undefined;
 
 const remarkPlugins: PluggableList = [
   remarkGfm,
@@ -53,8 +61,15 @@ const rehypePlugins: PluggableList = [
   rehypeHighlight,
   [rehypeHighlightLines, { showLineNumbers: true }],
   // "keepExpressionsAsText" is for the expressions whose value can't be found
-  [withFrontmatterValues(rehypeFlexibleSlug), { keepExpressionsAsText: true }],
-  [withFrontmatterValues(rehypeFlexibleToc), { keepExpressionsAsText: true }], // reads the ids, so it is after the slug plugin
+  [
+    withExpressionValues(rehypeFlexibleSlug, getSourceContext),
+    { keepExpressionsAsText: true },
+  ],
+  // reads the ids, so it is after the slug plugin
+  [
+    withExpressionValues(rehypeFlexibleToc, getSourceContext),
+    { keepExpressionsAsText: true },
+  ],
   rehypePreLanguage,
   rehypeImageToolkit,
 ];
