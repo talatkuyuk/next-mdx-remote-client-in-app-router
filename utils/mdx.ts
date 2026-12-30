@@ -8,13 +8,13 @@ import remarkFlexibleContainers, {
   type FlexibleContainerOptions,
 } from "remark-flexible-containers";
 import remarkFlexibleParagraphs from "remark-flexible-paragraphs";
-import remarkFlexibleToc from "remark-flexible-toc";
 import remarkInsert from "remark-ins";
 import rehypeRaw from "rehype-raw";
 import rehypeCodeMeta from "rehype-code-meta";
 import rehypeHighlight from "rehype-highlight";
 import rehypeHighlightLines from "rehype-highlight-code-lines";
 import rehypeFlexibleSlug from "rehype-flexible-slug";
+import rehypeFlexibleToc from "rehype-flexible-toc";
 import rehypePreLanguage from "rehype-pre-language";
 import rehypeImageToolkit from "rehype-image-toolkit";
 import recmaMdxEscapeMissingComponents from "recma-mdx-escape-missing-components";
@@ -45,7 +45,6 @@ const remarkPlugins: PluggableList = [
     } as FlexibleContainerOptions,
   ],
   remarkFlexibleCodeTitles,
-  remarkFlexibleToc,
 ];
 
 const rehypePlugins: PluggableList = [
@@ -55,6 +54,7 @@ const rehypePlugins: PluggableList = [
   [rehypeHighlightLines, { showLineNumbers: true }],
   // "keepExpressionsAsText" is for the expressions whose value can't be found
   [withFrontmatterValues(rehypeFlexibleSlug), { keepExpressionsAsText: true }],
+  [withFrontmatterValues(rehypeFlexibleToc), { keepExpressionsAsText: true }], // reads the ids, so it is after the slug plugin
   rehypePreLanguage,
   rehypeImageToolkit,
 ];

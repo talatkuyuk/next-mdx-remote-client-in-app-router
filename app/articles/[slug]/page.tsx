@@ -46,7 +46,7 @@ export default async function Post({ params }: Props) {
       readingTime: readingTime(source, { wordsPerMinute: 100 }).text,
       props: { foo: "props in scope is working" },
     },
-    vfileDataIntoScope: "toc", // the "remark-flexible-toc" plugin produces vfile.data.toc
+    vfileDataIntoScope: "toc", // the "rehype-flexible-toc" plugin produces vfile.data.toc
     mdxOptions: {
       format,
       ...plugins,

@@ -1,11 +1,11 @@
 "use client";
 
 import { clsx } from "clsx";
-import type { TocItem, HeadingDepth, HeadingParent } from "remark-flexible-toc";
+import type { TocItem, HeadingDepth, HeadingParent } from "rehype-flexible-toc";
 
 import styles from "./Toc.module.css";
 
-// toc - an array of table of contents items provided by the remark plugin "remark-flexible-toc"
+// toc - an array of table of contents items provided by the rehype plugin "rehype-flexible-toc"
 // maxDepth (default: 6) — max heading depth to include in the table of contents; this is inclusive: when set to 3, level three headings are included
 // indented (default: false) — whether to add indent to list items according to heading levels
 // ordered (default: false) — whether to add numbering to list items as an ordered list
