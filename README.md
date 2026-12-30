@@ -20,3 +20,6 @@ You can find it in [github](https://github.com/ipikuka/next-mdx-remote-client) o
 
 ## Live demo
 You can reach a living web site at the about section in the sidebar.
+
+- [Next.js 16 and React 19](https://nmrc-in-app-router.vercel.app), in the branch `main`
+- [Next.js 14 and React 18](https://nmrc-in-app-router-next14.vercel.app), in the branch `next-14`
