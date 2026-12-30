@@ -9,7 +9,7 @@ import ErrorComponent from "@/components/ErrorComponent";
 import LoadingComponent from "@/components/LoadingComponent";
 
 type Props = {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
 type ContentResponse =
@@ -27,7 +27,7 @@ type ContentResponse =
  * This page is rendered at request time because of searchParams and headers
  */
 export default async function TestPage({ searchParams }: Props) {
-  const slug = searchParams["slug"];
+  const slug = (await searchParams)["slug"];
 
   if (!slug) {
     return (
@@ -35,7 +35,7 @@ export default async function TestPage({ searchParams }: Props) {
     );
   }
 
-  const headersList = headers();
+  const headersList = await headers();
   const origin = headersList.get("x-origin");
 
   const res = await fetch(`${origin}/api/mdx-content?slug=${slug}`);

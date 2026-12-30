@@ -23,12 +23,15 @@ import { renderPage } from "./helpers/renderPage";
 vi.mock("next/navigation", () => ({ useRouter: () => ({}) })); // for the custom Link
 
 const renderArticles = () => renderPage(Articles());
-const renderArticle = (slug: string) => renderPage(Post({ params: { slug } }));
+const renderArticle = (slug: string) =>
+  renderPage(Post({ params: Promise.resolve({ slug }) }));
 
 test("the article pages are generated with their titles", async () => {
   const params = await generateStaticParams();
   const metadata = await Promise.all(
-    params.map((params) => generateMetadata({ params })),
+    params.map((params) =>
+      generateMetadata({ params: Promise.resolve(params) }),
+    ),
   );
 
   expect(params.map(({ slug }, i) => [slug, metadata[i].title])).toEqual([

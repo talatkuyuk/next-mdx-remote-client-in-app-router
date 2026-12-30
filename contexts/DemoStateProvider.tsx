@@ -23,11 +23,11 @@ export const useDemoContext = () => {
   return useContext(DemoStateContext);
 };
 
-// const DemoStateConsumer = ({ children }: Props): JSX.Element => {
+// const DemoStateConsumer = ({ children }: Props): React.JSX.Element => {
 //   return <DemoStateContext.Consumer>{children}</DemoStateContext.Consumer>;
 // };
 
-const DemoStateProvider = ({ children }: Props): JSX.Element => {
+const DemoStateProvider = ({ children }: Props): React.JSX.Element => {
   const [counter, setCounter] = useState(10);
   const value = counter === 0 ? "demo ended" : "demo started";
 

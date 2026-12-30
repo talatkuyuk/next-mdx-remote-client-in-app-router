@@ -12,12 +12,14 @@ import { default as pre } from "./Pre";
 import Admonition, { admonition } from "./Admonition";
 import BlockQuote, { default as blockquote } from "./BlockQuote";
 
+const DynamicComponent = dynamic(() => import("./dynamic"));
+
 export const components: MDXComponents = {
   Toc,
   Button,
   CountButton,
   Hello,
-  Dynamic: dynamic(() => import("./dynamic")),
+  Dynamic: () => <DynamicComponent />,
   strong: (props: React.ComponentPropsWithoutRef<"strong">) => (
     <strong className="custom-strong" {...props} />
   ),

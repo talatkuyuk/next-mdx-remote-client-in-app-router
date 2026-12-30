@@ -171,7 +171,7 @@ describe.each([
 
   test("the content coming from the API is rendered", async () => {
     const container = await renderPage(
-      Page({ searchParams: { slug: "test-toc-mdx" } }),
+      Page({ searchParams: Promise.resolve({ slug: "test-toc-mdx" }) }),
     );
 
     expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
@@ -191,6 +191,8 @@ describe.each([
     [{}, "Provide a slug for an article in search params"],
     [{ slug: "unknown-mdx" }, "The source file could not found"],
   ])("an error is displayed for the params %o", async (searchParams, error) => {
-    expectRedError(await renderPage(Page({ searchParams })), error);
+    const page = Page({ searchParams: Promise.resolve(searchParams) });
+
+    expectRedError(await renderPage(page), error);
   });
 });

@@ -12,11 +12,12 @@ import ErrorComponent from "@/components/ErrorComponent";
 import LoadingComponent from "@/components/LoadingComponent";
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const file = await getMarkdownFromSlug(params.slug);
+  const { slug } = await params;
+  const file = await getMarkdownFromSlug(slug);
 
   if (!file) return {};
 
@@ -31,7 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * "MDXRemote" to be rendered
  */
 export default async function Post({ params }: Props) {
-  const result = await getMarkdownFromSlug(params.slug);
+  const { slug } = await params;
+  const result = await getMarkdownFromSlug(slug);
 
   if (!result) {
     return <ErrorComponent error="The source could not found !" />;

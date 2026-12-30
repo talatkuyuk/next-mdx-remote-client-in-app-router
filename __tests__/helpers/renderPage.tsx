@@ -9,8 +9,8 @@ const isAsync = (type: unknown): type is (props: object) => Promise<ReactNode> =
 /**
  * Replaces the async server components in the tree with their results.
  *
- * Next.js 14 has its own canary version of React rendering them in the app router,
- * but the client renderer of React 18, used by "@testing-library/react", can't do it.
+ * Next.js renders them on the server, but the client renderer of React, used by
+ * "@testing-library/react", doesn't support them.
  */
 async function resolveAsync(node: ReactNode): Promise<ReactNode> {
   if (Array.isArray(node)) return Promise.all(node.map(resolveAsync));
