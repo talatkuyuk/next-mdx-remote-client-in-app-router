@@ -29,20 +29,16 @@ export const useDemoContext = () => {
 
 const DemoStateProvider = ({ children }: Props): JSX.Element => {
   const [counter, setCounter] = useState(10);
-  const [value, setValue] = useState("demo started");
+  const value = counter === 0 ? "demo ended" : "demo started";
 
   useEffect(() => {
+    if (counter === 0) return;
+
     const interval = setInterval(() => {
-      // Update the counter and value
       setCounter((prevCounter) => prevCounter - 1);
     }, 1000);
 
-    if (counter === 0) {
-      setValue("demo ended");
-      clearInterval(interval);
-    }
-
-    // Cleanup interval on component unmount
+    // Cleanup interval on counter change and component unmount
     return () => clearInterval(interval);
   }, [counter]);
 

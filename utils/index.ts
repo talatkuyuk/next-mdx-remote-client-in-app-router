@@ -41,7 +41,7 @@ export function toTitleCase(str: string | undefined) {
 /******************************************************/
 
 export function replaceLastDotWithDash(str: string): string {
-  var lastDotIndex = str.lastIndexOf(".");
+  const lastDotIndex = str.lastIndexOf(".");
   if (lastDotIndex !== -1) {
     return str.slice(0, lastDotIndex) + "-" + str.slice(lastDotIndex + 1);
   }
@@ -51,7 +51,7 @@ export function replaceLastDotWithDash(str: string): string {
 /******************************************************/
 
 export function replaceLastDashWithDot(str: string): string {
-  var lastDotIndex = str.lastIndexOf("-");
+  const lastDotIndex = str.lastIndexOf("-");
   if (lastDotIndex !== -1) {
     return str.slice(0, lastDotIndex) + "." + str.slice(lastDotIndex + 1);
   }
@@ -80,9 +80,14 @@ export function validateExports(
   if (format === "md" && isEmptyExport)
     return "Markdown doesn't support exports";
 
+  const { factorial, num } = mod as {
+    factorial?: (n: unknown) => unknown;
+    num?: unknown;
+  };
+
   // "It has been proven that the exports from the mdx are validated."
   const proofForValidatedExports =
-    (mod as any).factorial?.((mod as any).num) === 720
+    factorial?.(num) === 720
       ? "validated exports"
       : "invalidated exports";
 

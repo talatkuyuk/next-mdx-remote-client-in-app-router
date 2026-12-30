@@ -10,8 +10,6 @@ import {
   IconWarning,
 } from "@/components/icons";
 
-/* eslint-disable import/exports-last */
-
 export type TAdmonition = "warning" | "danger" | "info" | "note" | "tip";
 
 type TAdmonitionInfo = {
@@ -97,5 +95,3 @@ export const admonition = ({
     </Admonition>
   );
 };
-
-/* eslint-enable import/exports-last */
