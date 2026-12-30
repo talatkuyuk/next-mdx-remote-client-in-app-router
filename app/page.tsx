@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { getVersions } from "@/utils/versions";
+import PackageVersions from "@/components/PackageVersions";
 import VisitGithub from "@/components/VisitGithub";
 
 export const metadata: Metadata = {
@@ -17,12 +19,14 @@ export default async function Home() {
       <VisitGithub style={{ marginTop: "0" }} />
       <div className="next-mdx-remote-client">next-mdx-remote-client</div>
 
-      <p style={{ textAlign: "center" }}>
+      <PackageVersions versions={getVersions()} />
+
+      <p style={{ marginBottom: "0", textAlign: "center" }}>
         It is a wrapper of the <code>@mdx-js/mdx</code> in order to load MDX
         content.
       </p>
-      <p style={{ textAlign: "center" }}>
-        You can reach the package on{" "}
+      <p style={{ marginTop: "0", textAlign: "center" }}>
+        You can reach <code>next-mdx-remote-client</code> on{" "}
         <a
           href="https://www.npmjs.com/package/next-mdx-remote-client"
           target="_blank"
